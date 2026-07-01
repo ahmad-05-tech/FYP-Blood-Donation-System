@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f8fc;
+  --foreground: #0f172a;
+  --brand-red: #c1121f;
+  --brand-navy: #12304f;
+  --brand-cyan: #08b1ba;
+  --ui-duration: 240ms;
+  --ui-duration-fast: 140ms;
+  --ui-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #f6f8fc;
+    --foreground: #0f172a;
+  }
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% 12%, rgba(8, 177, 186, 0.08) 0%, transparent 35%),
+    radial-gradient(circle at 88% 18%, rgba(193, 18, 31, 0.07) 0%, transparent 38%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+  min-height: 100vh;
+}
+
+a {
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Luxury Smooth Transition Defaults */
+/* Remove heavy global transition on all elements — prefer targeted transitions */
+
+/* Sensible defaults for interactive elements to improve performance
+   and create consistent, smooth hover/interaction animations */
+button,
+a,
+[role="button"],
+input,
+textarea,
+select {
+  transition-property: transform, opacity, color, background-color, border-color, box-shadow;
+  transition-duration: var(--ui-duration);
+  transition-timing-function: var(--ui-ease);
+  will-change: transform, opacity;
+}
+
+.transition-smooth {
+  transition: transform var(--ui-duration) var(--ui-ease),
+              opacity var(--ui-duration) var(--ui-ease),
+              box-shadow var(--ui-duration) var(--ui-ease);
+}
+
+.transition-transform {
+  transition: transform var(--ui-duration) var(--ui-ease);
+}
+
+button,
+a,
+[role="button"],
+input,
+textarea,
+select {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth Box Shadow Transitions */
+.shadow-smooth {
+  transition: box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth Transform Transitions */
+.transform-smooth {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Button Base Styles with Smooth Transitions */
+.btn-smooth {
+  @apply transition-all duration-500 ease-out;
+}
+
+.btn-hover-lift {
+  @apply hover:shadow-lg hover:-translate-y-1 active:translate-y-0 active:shadow-md;
+}
+
+.btn-hover-scale {
+  @apply hover:scale-105 active:scale-95 transition-transform duration-500;
+}
+
+/* Link Hover Effects */
+.link-smooth {
+  @apply transition-all duration-500 ease-out;
+}
+
+.link-hover-color {
+  @apply hover:text-red-600 active:text-red-700 transition-colors duration-500;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Custom Minimal Scrollbar */
+.scrollbar-minimal::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scrollbar-minimal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-minimal::-webkit-scrollbar-thumb {
+  background-color: #e5e7eb; /* gray-200 */
+  border-radius: 20px;
+}
+
+.scrollbar-minimal:hover::-webkit-scrollbar-thumb {
+  background-color: #d1d5db; /* gray-300 */
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced Text Selection */
+::selection {
+  background-color: rgba(193, 18, 31, 0.2);
+  color: var(--foreground);
+}
+
+/* Improved Focus Styles */
+:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Glass Morphism Effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--brand-red), #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shadow Utilities */
+.shadow-soft {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-medium {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.shadow-hard {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* Animation Utilities */
+.animate-fade-in {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-gradient {
+  animation: gradient-shift 8s ease infinite;
+  background-size: 200% 200%;
+}
+
+/* Responsive Typography */
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+/* Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ui-duration: 60ms;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Improve Link Accessibility */
+a:not([class]) {
+  color: var(--brand-red);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.3s ease;
+}
+
+a:not([class]):hover {
+  text-decoration-color: var(--brand-red);
+}
+
+/* Fix Image Rendering */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Better Form Elements */
+input, textarea, select {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--brand-red);
+  box-shadow: 0 0 0 3px rgba(193, 18, 31, 0.1);
+}
+
+/* Button Reset */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Table Improvements */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  background-color: #f9fafb;
+  font-weight: 600;
+}
+
+tr:hover {
+  background-color: #f3f4f6;
+}
+
+/* Code Block Improvements */
+code {
+  background: #f3f4f6;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+pre {
+  background: #f9fafb;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
